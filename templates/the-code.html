@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome | The Code</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header><nav class="navbar navbar-expand-lg main-nav"><div class="container page-container">
+        <a class="navbar-brand brand-logo" href="/" aria-label="Gelson Hernandez home"><img src="/static/images/new-logo.png" width="42" height="42" alt="Gelson logo"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainMenu"><ul class="navbar-nav ms-auto nav-links">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li><li class="nav-item"><a class="nav-link" href="/the-app">The App</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="/the-code">The Code</a></li><li class="nav-item"><a class="nav-link" href="https://github.com/gelsonh/palindrome">The Repo</a></li>
+        </ul></div>
+    </div></nav></header>
+    <main class="code-page">
+        <section class="container page-container">
+            <h1 class="code-title">The Code</h1>
+            <hr class="section-rule">
+
+            <div class="code-layout">
+                <section class="code-card" aria-label="Palindrome code sample">
+                    <pre class="code-block"><code><span class="code-line"><span class="line-number">1</span><span><span class="code-comment"># services/reverse_string.py</span></span></span>
+<span class="code-line"><span class="line-number">2</span><span><span class="code-keyword">def</span> <span class="code-fn">reverse_string</span>(word):</span></span>
+<span class="code-line"><span class="line-number">3</span><span class="indent-1">reversed_word = <span class="code-string">""</span></span></span>
+<span class="code-line"><span class="line-number">4</span><span class="indent-1">word = word.strip().lower()</span></span>
+<span class="code-line"><span class="line-number">5</span><span></span></span>
+<span class="code-line"><span class="line-number">6</span><span class="indent-1"><span class="code-keyword">if not</span> word:</span></span>
+<span class="code-line"><span class="line-number">7</span><span class="indent-2"><span class="code-keyword">return</span> <span class="code-string">"Please enter some text."</span></span></span>
+<span class="code-line"><span class="line-number">8</span><span></span></span>
+<span class="code-line"><span class="line-number">9</span><span class="indent-1"><span class="code-keyword">for</span> letter <span class="code-keyword">in</span> word:</span></span>
+<span class="code-line"><span class="line-number">10</span><span class="indent-2">reversed_word = letter + reversed_word</span></span>
+<span class="code-line"><span class="line-number">11</span><span class="indent-1"><span class="code-keyword">return</span> reversed_word</span></span>
+<span class="code-line"><span class="line-number">12</span><span></span></span>
+<span class="code-line"><span class="line-number">13</span><span><span class="code-comment"># services/palindrome_service.py</span></span></span>
+<span class="code-line"><span class="line-number">14</span><span><span class="code-keyword">from</span> services.reverse_string <span class="code-keyword">import</span> reverse_string</span></span>
+<span class="code-line"><span class="line-number">15</span><span></span></span>
+<span class="code-line"><span class="line-number">16</span><span><span class="code-keyword">def</span> <span class="code-fn">palindrome</span>(word):</span></span>
+<span class="code-line"><span class="line-number">17</span><span class="indent-1">word = word.strip().lower()</span></span>
+<span class="code-line"><span class="line-number">18</span><span></span></span>
+<span class="code-line"><span class="line-number">19</span><span class="indent-1"><span class="code-keyword">if not</span> word:</span></span>
+<span class="code-line"><span class="line-number">20</span><span class="indent-2"><span class="code-keyword">return</span> <span class="code-string">"Please enter some text."</span></span></span>
+<span class="code-line"><span class="line-number">21</span><span></span></span>
+<span class="code-line"><span class="line-number">22</span><span class="indent-1">palindrome_result = <span class="code-fn">reverse_string</span>(word)</span></span>
+<span class="code-line"><span class="line-number">23</span><span></span></span>
+<span class="code-line"><span class="line-number">24</span><span class="indent-1"><span class="code-keyword">if</span> palindrome_result == word:</span></span>
+<span class="code-line"><span class="line-number">25</span><span class="indent-2"><span class="code-keyword">return</span> <span class="code-string">"It's a Palindrome"</span></span></span>
+<span class="code-line"><span class="line-number">26</span><span class="indent-1"><span class="code-keyword">else</span>:</span></span>
+<span class="code-line"><span class="line-number">27</span><span class="indent-2"><span class="code-keyword">return</span> <span class="code-string">"It's not a Palindrome"</span></span></span>
+<span class="code-line"><span class="line-number">28</span><span></span></span>
+<span class="code-line"><span class="line-number">29</span><span><span class="code-comment"># app.py</span></span></span>
+<span class="code-line"><span class="line-number">30</span><span><span class="code-keyword">from</span> services.palindrome_service <span class="code-keyword">import</span> palindrome</span></span>
+<span class="code-line"><span class="line-number">31</span><span></span></span>
+<span class="code-line"><span class="line-number">32</span><span><span class="code-fn">@app.route</span>(<span class="code-string">"/the-app"</span>, methods=[<span class="code-string">"GET"</span>, <span class="code-string">"POST"</span>])</span></span>
+<span class="code-line"><span class="line-number">33</span><span><span class="code-keyword">def</span> <span class="code-fn">the_app</span>():</span></span>
+<span class="code-line"><span class="line-number">34</span><span class="indent-1">word = request.form.get(<span class="code-string">"word"</span>, <span class="code-string">""</span>)</span></span>
+<span class="code-line"><span class="line-number">35</span><span class="indent-1">palindrome_result = <span class="code-fn">palindrome</span>(word)</span></span>
+<span class="code-line"><span class="line-number">36</span><span class="indent-1"><span class="code-keyword">return</span> render_template(</span></span>
+<span class="code-line"><span class="line-number">37</span><span class="indent-2"><span class="code-string">"the-app.html"</span>,</span></span>
+<span class="code-line"><span class="line-number">38</span><span class="indent-2">palindrome_result=palindrome_result,</span></span>
+<span class="code-line"><span class="line-number">39</span><span class="indent-2">word=word,</span></span>
+<span class="code-line"><span class="line-number">40</span><span class="indent-1">)</span></span></code></pre>
+                </section>
+
+                <aside class="description-panel" aria-labelledby="description-title">
+                    <h2 id="description-title">How It Works</h2>
+                    <hr>
+                    <p>
+                        The project uses two small services instead of placing all the logic in the Flask route.
+                        Each service has one clear responsibility.
+                    </p>
+                    <p>
+                        <code>reverse_string()</code> is the reusable service. It cleans the text and builds a new
+                        string in reverse order, one character at a time. It can be reused anywhere else that needs
+                        reversed text.
+                    </p>
+                    <p>
+                        <code>palindrome()</code> imports that service instead of repeating its logic. It compares
+                        the reversed result with the cleaned original word and returns the appropriate message.
+                    </p>
+                    <p>
+                        The <code>/the-app</code> route receives the value named <code>word</code> from the form,
+                        passes it to <code>palindrome()</code>, and sends the result back to the template.
+                    </p>
+                    <p>
+                        This separation keeps the route focused on the request and response, while the two service
+                        files handle the string operations.
+                    </p>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer"><div class="container page-container"><div class="footer-content">
+        <div>&copy; 2026 Gelson Hernández</div><div><img src="/static/images/logo-face.png" width="54" height="54" alt="Gelson logo"></div><div class="social-links"><a href="https://www.linkedin.com/in/gelson-hernandez/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a href="https://github.com/gelsonh" aria-label="GitHub"><i class="bi bi-github"></i></a><a href="mailto:gelsonhz@outlook.com" aria-label="Email"><i class="bi bi-envelope-at-fill"></i></a></div>
+    </div></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome | The App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/images/favicon/favicon.ico" sizes="any">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg main-nav">
+            <div class="container page-container">
+                <a class="navbar-brand brand-logo" href="/" aria-label="Gelson Hernandez home"><img src="/static/images/new-logo.png" width="42" height="42" alt="Gelson logo"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav ms-auto nav-links">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="/the-app">The App</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/the-code">The Code</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://github.com/gelsonh/palindrome">The Repo</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container page-container app-shell">
+            <section class="app-hero">
+                <div>
+                    <span class="eyebrow">Palindrome Checker</span>
+                    <h1>Reads the same both ways.</h1>
+                    <p>Explore words and phrases with perfect symmetry.</p>
+                </div>
+                <div class="mini-board palindrome-board" aria-label="Racecar reads the same forward and backward">
+                    <div class="palindrome-reading">
+                        <small>Forward</small>
+                        <strong>RACECAR</strong>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </div>
+                    <div class="palindrome-axis" aria-hidden="true"><i class="bi bi-symmetry-vertical"></i></div>
+                    <div class="palindrome-reading palindrome-reading-reverse">
+                        <small>Backward</small>
+                        <strong>RACECAR</strong>
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </section>
+
+            <div class="app-workspace">
+                <section class="control-panel" aria-labelledby="checker-title">
+                    <div class="panel-heading">
+                        <span class="panel-icon"><i class="bi bi-arrow-left-right"></i></span>
+                        <div><h2 id="checker-title">Enter Text</h2><p>Letters, numbers, and spaces are allowed.</p></div>
+                    </div>
+                    <form class="palindrome-form" method="POST" action="/the-app" aria-label="Palindrome checker">
+                        <div class="input-grid">
+                            <label class="text-field" for="word">
+                                <span>Word or phrase</span>
+                                <input id="word" name="word" type="text" value="{{ word }}" placeholder="Try racecar" required autocomplete="off">
+                            </label>
+                        </div>
+                        <button class="run-button" type="submit"><i class="bi bi-search"></i> Check</button>
+                    </form>
+                </section>
+
+                <section class="results-panel" aria-labelledby="result-title">
+                    <h2>Palindrome Result</h2>
+                    <p>The result of your palindrome check will appear below.</p>
+                
+                    {% if palindrome_result %}
+                    <div class="result-grid">
+                
+                        <div class="result-item">
+                            <strong>Processed Text</strong>
+                            <span>{{ processed_word }}</span>
+                        </div>
+                
+                        <div class="result-item">
+                            <strong>Result</strong>
+                            <span>{{ palindrome_result }}</span>
+                        </div>
+                
+                    </div>
+                    {% else %}
+                    <div class="result-grid">
+                        <span>Waiting for your text...</span>
+                    </div>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container page-container">
+            <div class="footer-content">
+                <div>&copy; 2026 Gelson Hernández</div>
+                <div><img src="/static/images/logo-face.png" width="54" height="54" alt="Gelson logo"></div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/gelson-hernandez/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://github.com/gelsonh" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="mailto:gelsonhz@outlook.com" aria-label="Email"><i class="bi bi-envelope-at-fill"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
